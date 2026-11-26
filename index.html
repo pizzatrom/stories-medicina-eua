@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicina nos EUA — Stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0D1B4C;      /* azul-marinho tinta */
+    --white:#F7FAFF;    /* branco jaleco */
+    --sun:#FFCC29;      /* amarelo Brasil */
+    --red:#E5383B;      /* vermelho sinal */
+    --sky:#BFD9F2;      /* azul pijama cirúrgico */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#1b2340;font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink)}
+  body{min-height:100vh}
+
+  /* ---------- galeria ---------- */
+  .rail{display:flex;gap:28px;padding:40px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start}
+  .frame{flex:0 0 auto;width:calc(1080px * var(--k));height:calc(1920px * var(--k));scroll-snap-align:center;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+  .frame > .story{transform:scale(var(--k));transform-origin:0 0}
+  :root{--k:.34}
+  @media (max-width:600px){:root{--k:.8} .rail{padding:20px;gap:16px}}
+  .hint{color:#c9d4f5;font-size:15px;padding:28px 40px 0;max-width:70ch;line-height:1.5}
+  .hint a{color:var(--sun)}
+
+  /* ---------- story ---------- */
+  .story{width:1080px;height:1920px;position:relative;overflow:hidden;padding:290px 96px 300px}
+  .story.ink{background:var(--ink);color:var(--white)}
+  .story.sun{background:var(--sun);color:var(--ink)}
+  .story.white{background:var(--white);color:var(--ink)}
+  .story.sky{background:var(--sky);color:var(--ink)}
+
+  .route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .route path{fill:none;stroke-width:7;stroke-dasharray:2 26;stroke-linecap:round}
+
+  h1,h2{font-weight:800;font-stretch:78%;letter-spacing:-.02em;line-height:.92;position:relative}
+  h1{font-size:150px}
+  h2{font-size:124px}
+  .lede{font-size:50px;line-height:1.22;font-weight:450;max-width:22ch;margin-top:56px;position:relative}
+  .small{font-size:40px;line-height:1.3;font-weight:450;max-width:26ch;position:relative}
+  .mark{background:var(--sun);color:var(--ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .ink .mark{background:var(--sun)}
+  .tag{display:inline-block;font-size:34px;font-weight:600;border:3px solid currentColor;border-radius:999px;padding:12px 30px;margin-bottom:60px;position:relative}
+  .foot{position:absolute;left:96px;right:96px;bottom:300px;font-size:38px;font-weight:500}
+
+  /* slide 1 */
+  .s1 h1{font-size:176px}
+  .s1 .pin{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 14px rgba(255,204,41,.22)}
+
+  /* slide 2: casa */
+  .homes{list-style:none;margin-top:80px;display:grid;gap:22px;position:relative}
+  .homes li{font-size:46px;font-weight:500;display:flex;gap:28px;align-items:baseline;padding:26px 0;border-top:3px solid rgba(13,27,76,.18)}
+  .homes li b{font-weight:800;min-width:2.4ch}
+  .homes li span{opacity:.75}
+
+  /* slide 3: 3 provas */
+  .steps{list-style:none;margin-top:70px;position:relative;display:grid;gap:30px}
+  .steps li{background:var(--white);color:var(--ink);border-radius:36px;padding:40px 44px;display:grid;grid-template-columns:120px 1fr;column-gap:28px;align-items:center}
+  .steps .n{font-size:120px;font-weight:800;font-stretch:75%;line-height:.8;color:var(--red)}
+  .steps h3{font-size:62px;font-weight:800;font-stretch:85%;line-height:1}
+  .steps p{font-size:36px;line-height:1.25;margin-top:10px;opacity:.8}
+
+  /* slide 4: certificado */
+  .cert{position:relative;margin-top:80px;border:5px solid var(--ink);border-radius:28px;padding:56px 52px;background:var(--white)}
+  .cert .seal{position:absolute;right:-30px;top:-70px;width:210px;height:210px;border-radius:50%;background:var(--red);color:var(--white);display:grid;place-items:center;text-align:center;font-weight:800;font-size:38px;line-height:1;transform:rotate(-10deg)}
+  .cert h3{font-size:72px;font-weight:800;font-stretch:80%;line-height:1}
+  .cert p{font-size:38px;line-height:1.3;margin-top:22px}
+
+  /* slide 5: residência */
+  .big{font-size:330px;font-weight:800;font-stretch:75%;line-height:.78;letter-spacing:-.04em;color:var(--sun);position:relative;margin:30px 0 10px -12px}
+
+  /* slide 6: começar */
+  .todo{list-style:none;margin-top:70px;position:relative;display:grid;gap:0}
+  .todo li{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:36px 0;border-top:3px solid var(--ink);font-size:44px;line-height:1.2;font-weight:500}
+  .todo li:last-child{border-bottom:3px solid var(--ink)}
+  .todo .box{width:62px;height:62px;border:5px solid var(--ink);border-radius:14px;margin-top:2px}
+
+  /* slide 7: CTA */
+  .dm{position:relative;margin-top:90px;display:inline-flex;align-items:center;gap:30px;background:var(--sun);color:var(--ink);border-radius:999px;padding:34px 60px 34px 40px;font-size:60px;font-weight:800}
+  .dm .bubble{width:90px;height:90px;border-radius:50%;background:var(--ink);color:var(--sun);display:grid;place-items:center;font-size:44px}
+
+  /* modo exportação: ?s=N mostra só um story em 1080x1920 */
+  body.export{background:none}
+  body.export .hint{display:none}
+  body.export .rail{padding:0;gap:0;display:block}
+  body.export .frame{width:1080px;height:1920px;border-radius:0;box-shadow:none;display:none}
+  body.export .frame.on{display:block}
+  body.export .frame > .story{transform:none}
+</style>
+</head>
+<body>
+<p class="hint">7 stories em 1080×1920. Deslize para ver. Cada story pode ser aberto sozinho em tamanho real: <a href="?s=1">1</a> <a href="?s=2">2</a> <a href="?s=3">3</a> <a href="?s=4">4</a> <a href="?s=5">5</a> <a href="?s=6">6</a> <a href="?s=7">7</a>.</p>
+
+<main class="rail">
+
+  <!-- 1 · gancho -->
+  <div class="frame"><section class="story ink s1">
+    <svg class="route" viewBox="0 0 1080 1920"><path stroke="#FFCC29" d="M300 1500 C 620 1520, 900 1440, 960 1220 S 1040 900, 1100 860"/></svg>
+    <span class="pin" style="left:278px;top:1478px"></span>
+    <p class="tag">Para médicos formados no Brasil</p>
+    <h1>Você pode virar médico nos EUA sem sair do Brasil.</h1>
+    <p class="lede">As provas que validam seu diploma nos EUA são aplicadas aqui, no Brasil.</p>
+    <p class="foot">Arrasta para o lado →</p>
+  </section></div>
+
+  <!-- 2 · de casa -->
+  <div class="frame"><section class="story sky">
+    <svg class="route" viewBox="0 0 1080 1920"><path stroke="#0D1B4C" d="M-20 1500 C 300 1440, 700 1620, 1100 1400"/></svg>
+    <h2>A maior parte você faz de casa.</h2>
+    <ul class="homes">
+      <li><b>Online</b><span>inscrição e envio de documentos</span></li>
+      <li><b>Online</b><span>estudo, questões e simulados</span></li>
+      <li><b>No Brasil</b><span>as provas, em centros oficiais</span></li>
+      <li><b>Online</b><span>a candidatura à residência</span></li>
+    </ul>
+  </section></div>
+
+  <!-- 3 · 3 provas -->
+  <div class="frame"><section class="story ink">
+    <svg class="route" viewBox="0 0 1080 1920"><path stroke="#FFCC29" d="M-20 420 C 140 380, 300 300, 520 260"/></svg>
+    <h2>São 3 provas para validar seu diploma.</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><h3>USMLE Step 1</h3><p>Ciências básicas. Hoje é aprovado ou reprovado, sem nota.</p></div></li>
+      <li><span class="n">2</span><div><h3>USMLE Step 2 CK</h3><p>Clínica médica. A nota pesa na escolha da residência.</p></div></li>
+      <li><span class="n">3</span><div><h3>OET Medicine</h3><p>Inglês para médicos: consulta, escrita e escuta.</p></div></li>
+    </ol>
+  </section></div>
+
+  <!-- 4 · certificado -->
+  <div class="frame"><section class="story sun">
+    <svg class="route" viewBox="0 0 1080 1920"><path stroke="#0D1B4C" d="M-20 1560 C 300 1640, 700 1480, 1100 1600"/></svg>
+    <h2>Passou nas 3? Você recebe o certificado ECFMG.</h2>
+    <div class="cert">
+      <div class="seal">Diploma<br>validado</div>
+      <h3>É ele que abre a porta.</h3>
+      <p>Com o certificado, você pode se candidatar às vagas de residência médica nos Estados Unidos.</p>
+    </div>
+  </section></div>
+
+  <!-- 5 · brasileiros passam -->
+  <div class="frame"><section class="story ink">
+    <svg class="route" viewBox="0 0 1080 1920"><path stroke="#FFCC29" d="M-20 1600 C 260 1560, 520 1700, 760 1560 S 1000 1380, 1100 1300"/></svg>
+    <p class="tag">Todo ano</p>
+    <div class="big">BR→US</div>
+    <h2>Brasileiros passam na residência americana.</h2>
+    <p class="lede">Médicos que estudaram aqui, fizeram as provas aqui e hoje atendem lá. Não é sorte: é seguir o processo na ordem certa.</p>
+  </section></div>
+
+  <!-- 6 · por onde começar -->
+  <div class="frame"><section class="story white">
+    <svg class="route" viewBox="0 0 1080 1920"><path stroke="#E5383B" d="M-20 1300 C 300 1240, 600 1500, 1100 1440"/></svg>
+    <h2>Por onde começar, hoje.</h2>
+    <ol class="todo">
+      <li><span class="box"></span><span>Crie seu cadastro no ECFMG e peça seu USMLE ID.</span></li>
+      <li><span class="box"></span><span>Comece pelo Step 1 e monte uma rotina de estudo.</span></li>
+      <li><span class="box"></span><span>Treine inglês médico desde já, não deixe para o fim.</span></li>
+    </ol>
+  </section></div>
+
+  <!-- 7 · CTA -->
+  <div class="frame"><section class="story ink">
+    <svg class="route" viewBox="0 0 1080 1920"><path stroke="#FFCC29" d="M-20 1440 C 260 1400, 520 1200, 640 1000"/></svg>
+    <h2>Quer o passo a passo completo?</h2>
+    <p class="lede">Eu te explico qual prova fazer primeiro, quanto tempo leva e como estudar.</p>
+    <div class="dm"><span class="bubble">✉</span>Manda “EUA” no direct</div>
+  </section></div>
+
+</main>
+<script>
+  const s = new URLSearchParams(location.search).get('s');
+  if (s) {
+    document.body.classList.add('export');
+    const f = document.querySelectorAll('.frame')[+s - 1];
+    if (f) f.classList.add('on');
+  }
+</script>
+</body>
+</html>
